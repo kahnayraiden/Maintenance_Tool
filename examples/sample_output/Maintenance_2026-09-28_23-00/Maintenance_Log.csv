@@ -1,0 +1,5 @@
+﻿Timestamp,IP Address,Port,Device Name,Site,Device Type,Hostname,Model,Firmware,Serial Number,Login,Dashboard Screenshot,System Information Screenshot,Extra Screenshots,Configuration Backup,Device Info,Overall Status,Error Message,Output Folder
+2026-09-28 23:00:30,127.0.0.1,63410,Core-SW-01,HQ,Cisco SG300/SG350,switch-mock-01,SG350-28,2.5.9.54,DNI2233445X,SUCCESS,SUCCESS,SUCCESS,N/A,SUCCESS (2/2),SUCCESS,SUCCESS,,127.0.0.1_63410_Core-SW-01
+2026-09-28 23:00:35,127.0.0.1,63411,Access-SW-02,HQ,Cisco SG300/SG350,switch-mock-01,SG300-28,1.4.11.5,DNI2233445X,SUCCESS,SUCCESS,SUCCESS,N/A,SUCCESS (2/2),SUCCESS,SUCCESS,,127.0.0.1_63411_Access-SW-02
+2026-09-28 23:00:37,localhost,63410,Wrong-Password,Branch,Cisco SG300/SG350,,,,,FAILED,SKIPPED,SKIPPED,N/A,SKIPPED (0/2),SKIPPED,FAILED,Login failed: device reported: Authentication failed: invalid user name or password.,localhost_63410_Wrong-Password
+2026-09-28 23:00:39,127.0.0.1,63412,Offline-SW,Branch,Cisco SG300/SG350,,,,,FAILED,SKIPPED,SKIPPED,N/A,SKIPPED (0/2),SKIPPED,FAILED,Device offline / port closed: 127.0.0.1:63412 refused the connection (port closed),127.0.0.1_63412_Offline-SW

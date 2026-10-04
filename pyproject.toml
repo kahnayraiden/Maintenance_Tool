@@ -1,0 +1,14 @@
+[project]
+name = "maintenance-tool"
+version = "0.1.0"
+description = "Portable Windows tool for routine maintenance of network devices through their Web UI (screenshots + configuration backup)."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+markers = [
+    "integration: end-to-end tests that drive a real Edge/Chrome against the mock HTTPS devices",
+    "gui: Qt widget smoke tests (run offscreen)",
+]
+addopts = "-ra"

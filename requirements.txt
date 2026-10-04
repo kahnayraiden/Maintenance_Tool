@@ -1,0 +1,5 @@
+# Runtime dependencies (bundled into MaintenanceTool.exe)
+playwright==1.62.0
+PySide6-Essentials==6.11.2
+PyYAML>=6.0.2
+openpyxl>=3.1.5

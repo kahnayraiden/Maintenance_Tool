@@ -1,0 +1,51 @@
+# TEMPLATE selectors - fill them from a Discovery pack of a real device (docs/ADDING_A_DEVICE.md).
+#
+# Every key holds a list of strategies, tried top to bottom in every frame of the page:
+#   {by: css,   value: "input[name='username']"}
+#   {by: label, value: 'User Name'}                   # text of the <label> of an input
+#   {by: text,  value: '/log ?out/i'}                 # visible text; '/regex/flags' = regular expression
+#   {by: role,  role: button, name: '/^\s*login\s*$/i'}
+#   {by: menu,  path: ['System', 'Firmware & Config']}  # click menu items in order (navigation only)
+#   {by: url,   value: '/ng/system/dashboard'}        # open a URL relative to the device address
+# Add `confirmed: false` to anything not yet verified on a real device (it is reported in the log).
+
+detect:              # used when the device type is "Auto-detect" (login page)
+  title: ['/example firewall/i']
+  text: ['/example networks/i']
+
+login:
+  username: [{by: css, value: "input[name='username']", confirmed: false}]
+  password: [{by: css, value: "input[type='password']"}]
+  submit:   [{by: role, role: button, name: '/^\s*(log ?in|sign ?in)\s*$/i', confirmed: false}]
+  success:  [{by: text, value: '/log ?out/i', confirmed: false}]     # something only visible after login
+  failure:  [{by: text, value: '/invalid|incorrect|failed/i', confirmed: false}]
+  mfa:      [{by: text, value: '/token|one-time|verification code/i', confirmed: false}]
+  password_change: [{by: text, value: '/change (your )?password/i', confirmed: false}]
+
+popups:              # clicked after login to close banners (only harmless labels are allowed)
+  dismiss: [{by: role, role: button, name: '/^\s*(later|close|not now)\s*$/i', confirmed: false}]
+
+nav:
+  dashboard:   [{by: menu, path: ['Dashboard'], confirmed: false}]
+  system_info: [{by: menu, path: ['System', 'Status'], confirmed: false}]
+  ha_status:   [{by: menu, path: ['System', 'HA'], confirmed: false}]
+  backup:      [{by: menu, path: ['System', 'Configuration', 'Backup'], confirmed: false}]
+  logout:      [{by: text, value: '/^\s*log ?out\s*$/i', confirmed: false}]
+
+ready:               # proves that the page content has loaded (checked before the screenshot)
+  dashboard:   [{by: text, value: '/system information/i', confirmed: false}]
+  system_info: [{by: text, value: '/serial number/i', confirmed: false}]
+  ha_status:   [{by: text, value: '/cluster|high availability/i', confirmed: false}]
+
+identity_fields:     # labels on the system information page (first match wins)
+  model: ['Model']
+  hostname: ['Hostname', 'Host Name']
+  serial: ['Serial Number']
+  firmware: ['Firmware', 'Firmware Version']
+  uptime: ['Uptime']
+
+backup:
+  ready: [{by: text, value: '/backup/i', confirmed: false}]
+  destination_local: [{by: label, value: '/local pc|this computer/i', confirmed: false}]
+  start: [{by: role, role: button, name: '/^\s*(back ?up|download|ok)\s*$/i', confirmed: false}]
+  validate: ['/config|hostname/i']   # a downloaded file must match one of these (text backups only)

@@ -1,0 +1,6 @@
+host,port,type,name,site,credential
+192.168.10.1,,cisco_sb,Gunze-Core-SW01,Gunze,Default
+192.168.10.2,,cisco_sb,Gunze-Access-SW02,Gunze,Default
+192.168.10.3,,auto,Gunze-Access-SW03,Gunze,Default
+10.20.0.1,443,cisco_sb,PhuMy1-Core-SW,Phu My 1,Default
+10.30.0.2,,cisco_sb,Warehouse-SW,Warehouse,Default

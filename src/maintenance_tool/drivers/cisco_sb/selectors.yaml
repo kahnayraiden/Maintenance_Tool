@@ -1,0 +1,113 @@
+# Cisco Small Business switches (SG300 / SG350 family) - Web UI selectors.
+#
+# Each key holds a list of strategies tried top to bottom, in every frame of the page.
+#   by: css | xpath | text | label | role | placeholder | title | menu | url
+#   Values written as '/regex/flags' are regular expressions (single quotes keep backslashes literal).
+#   confirmed: false  = best guess that has NOT yet been verified on a real switch.
+#                       Run Tools > Discovery on a real SG350/SG300 and see docs/TESTING_SG300_SG350.md.
+#
+# To adjust without rebuilding: copy this file to  drivers\cisco_sb\selectors.yaml  next to
+# MaintenanceTool.exe and keep only the keys you change - it is deep-merged over this file.
+
+detect:
+  title:
+    - '/switch|cisco/i'
+  text:
+    - '/cisco|small business|S[GFX]\s?[23][05]0/i'
+
+login:
+  username:
+    - {by: css, value: "input[name='userName']", confirmed: false}
+    - {by: label, value: '/^\s*user\s?name/i', confirmed: false}
+    - {by: css, value: "input[type='text']:visible"}
+  password:
+    - {by: css, value: "input[type='password']"}
+  submit:
+    - {by: role, role: button, name: '/^\s*log\s?in\s*$/i', confirmed: false}
+    - {by: css, value: "input[type='submit'], button[type='submit']", confirmed: false}
+    - {by: css, value: "input[type='button'][value*='Log' i]", confirmed: false}
+  success:
+    - {by: role, role: link, name: '/^\s*log\s?out\s*$/i', confirmed: false}
+    - {by: text, value: '/^\s*log\s?out\s*$/i', confirmed: false}
+  failure:
+    - {by: text, value: '/(invalid|incorrect|wrong).{0,40}(user|password)|authentication (failed|error)|login failed|access denied/i', confirmed: false}
+  password_change:
+    - {by: text, value: '/(change|new) password|password (has )?expired/i', confirmed: false}
+
+nav:
+  dashboard:
+    - {by: menu, path: ['Dashboard'], confirmed: false}
+    # SG300 firmware 1.x may have no Dashboard page: fall back to "Getting Started".
+    - {by: menu, path: ['Getting Started'], confirmed: false}
+  system_info:
+    - {by: menu, path: ['Status and Statistics', 'System Summary'], confirmed: false}
+    - {by: menu, path: ['Administration', 'System Summary'], confirmed: false}
+    - {by: menu, path: ['Administration', 'System Settings'], confirmed: false}
+  backup_sg350:
+    - {by: menu, path: ['Administration', 'File Management', 'File Operations'], confirmed: false}
+  backup_sg300:
+    - {by: menu, path: ['Administration', 'File Management', 'Download/Backup Configuration/Log'], confirmed: false}
+    - {by: menu, path: ['Administration', 'File Management', '/^\s*download.*backup.*config/i'], confirmed: false}
+  logout:
+    - {by: role, role: link, name: '/^\s*log\s?out\s*$/i', confirmed: false}
+    - {by: text, value: '/^\s*log\s?out\s*$/i', confirmed: false}
+
+ready:
+  dashboard:
+    - {by: text, value: '/system health|resource utilization|port utilization|identification/i', confirmed: false}
+    - {by: text, value: '/initial setup|device status|quick access/i', confirmed: false}
+  system_info:
+    - {by: text, value: '/serial number/i', confirmed: false}
+    - {by: text, value: '/software version|firmware version|system description/i', confirmed: false}
+
+identity_fields:
+  model: ['Model Description', 'System Description', 'PID VID', 'Model']
+  hostname: ['Host Name', 'System Name', 'Hostname']
+  serial: ['Serial Number', 'Serial No.']
+  firmware: ['Software Version', 'Firmware Version', 'Active Image Version', 'Active Firmware Version']
+  hardware: ['Hardware Version']
+  mac: ['Base MAC Address', 'MAC Address']
+  uptime: ['System Uptime', 'System Up Time', 'Up Time', 'Uptime']
+
+variants:
+  sg350: ['/S[GFX][23]50|S[GX]550|S[GF]250/i']
+  sg300: ['/S[GF]300|S[GF]200|S[GF]302/i']
+
+backup:
+  # A downloaded backup must match one of these, otherwise it is rejected (renamed *.invalid).
+  validate:
+    - '/config-file-header|^\s*hostname\s|^\s*interface\s|^\s*vlan\s|^\s*username\s|^!/im'
+  sg350:  # Administration > File Management > File Operations
+    ready:
+      - {by: text, value: '/operation type/i', confirmed: false}
+    operation_backup:
+      - {by: label, value: '/^\s*backup file\s*$/i', confirmed: false}
+      - {by: css, value: "input[type='radio'][value*='backup' i]", confirmed: false}
+    operation_update:  # must NOT be selected (it would load a file INTO the switch)
+      - {by: label, value: '/^\s*update file\s*$/i', confirmed: false}
+    source_running:
+      - {by: label, value: '/^\s*running configuration\s*$/i', confirmed: false}
+    source_startup:
+      - {by: label, value: '/^\s*startup configuration\s*$/i', confirmed: false}
+    method_http:
+      - {by: label, value: '/^\s*http\s*\/\s*https\s*$/i', confirmed: false}
+      - {by: label, value: '/^\s*http/i', confirmed: false}
+    apply:
+      - {by: role, role: button, name: '/^\s*apply\s*$/i', confirmed: false}
+      - {by: css, value: "input[type='button'][value='Apply' i], input[type='submit'][value='Apply' i]", confirmed: false}
+  sg300:  # Administration > File Management > Download/Backup Configuration/Log
+    ready:
+      - {by: text, value: '/save action/i', confirmed: false}
+    transfer_http:
+      - {by: label, value: '/via\s*http/i', confirmed: false}
+    action_backup:
+      - {by: label, value: '/^\s*backup\s*$/i', confirmed: false}
+    action_download:  # must NOT be selected ("Download" = load a file INTO the switch)
+      - {by: label, value: '/^\s*download\s*$/i', confirmed: false}
+    source_running:
+      - {by: label, value: '/^\s*running configuration\s*$/i', confirmed: false}
+    source_startup:
+      - {by: label, value: '/^\s*startup configuration\s*$/i', confirmed: false}
+    apply:
+      - {by: role, role: button, name: '/^\s*apply\s*$/i', confirmed: false}
+      - {by: css, value: "input[type='button'][value='Apply' i], input[type='submit'][value='Apply' i]", confirmed: false}

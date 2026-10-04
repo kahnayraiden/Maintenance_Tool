@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+data/
+out/
+assets/app.ico
+/Maintenance_*/
+/Discovery_*/
+/Discovery_*.zip

@@ -1,0 +1,123 @@
+2026-09-28 23:00:24 INFO    MaintenanceTool 0.1.0 on Windows-11-10.0.26200-SP0 (Python 3.14.7)
+2026-09-28 23:00:24 INFO    Mode: batch | devices: 4 | output: examples\sample_output\Maintenance_2026-09-28_23-00
+2026-09-28 23:00:24 INFO    Tasks: dashboard=True system_info=True extras=True info=True backup=True running,startup
+2026-09-28 23:00:24 INFO    Timeouts: connect 5s, page 30s, element 15s, download 60s | retries 1
+2026-09-28 23:00:24 INFO    [127.0.0.1:63410] ==== Device 1/4: 127.0.0.1:63410 ====
+2026-09-28 23:00:24 INFO    [127.0.0.1:63410] Port 63410 is reachable
+2026-09-28 23:00:25 INFO    Browser: msedge 154.0.4258.37 (hidden)
+2026-09-28 23:00:25 INFO    [127.0.0.1:63410] Navigating to https://127.0.0.1:63410/
+2026-09-28 23:00:25 INFO    [127.0.0.1:63410] Page loaded (certificate checks are relaxed for this automation session only)
+2026-09-28 23:00:25 INFO    [127.0.0.1:63410] Login page detected
+2026-09-28 23:00:25 WARNING [127.0.0.1:63410] Selector 'login.username' matched an UNCONFIRMED strategy (css=input[name='userName']) - verify on a real device
+2026-09-28 23:00:25 WARNING [127.0.0.1:63410] Selector 'login.submit' matched an UNCONFIRMED strategy (role=button[name=/^\s*log\s?in\s*$/i]) - verify on a real device
+2026-09-28 23:00:26 INFO    [127.0.0.1:63410] AUDIT POST https://127.0.0.1:63410/login.cgi
+2026-09-28 23:00:26 INFO    [127.0.0.1:63410] Login submitted
+2026-09-28 23:00:26 WARNING [127.0.0.1:63410] Selector 'login.success' matched an UNCONFIRMED strategy (role=link[name=/^\s*log\s?out\s*$/i]) - verify on a real device
+2026-09-28 23:00:26 INFO    [127.0.0.1:63410] Login successful
+2026-09-28 23:00:26 WARNING [127.0.0.1:63410] Selector 'ready.dashboard' matched an UNCONFIRMED strategy (text=/system health|resource utilization|port utilization|identification/i) - verify on a real device
+2026-09-28 23:00:26 WARNING [127.0.0.1:63410] Selector 'nav.dashboard' matched an UNCONFIRMED strategy (menu=Dashboard) - verify on a real device
+2026-09-28 23:00:26 INFO    [127.0.0.1:63410] dashboard: found via menu Dashboard
+2026-09-28 23:00:27 INFO    [127.0.0.1:63410] Dashboard screenshot saved: 01_Dashboard.png
+2026-09-28 23:00:27 WARNING [127.0.0.1:63410] Selector 'ready.system_info' matched an UNCONFIRMED strategy (text=/serial number/i) - verify on a real device
+2026-09-28 23:00:27 WARNING [127.0.0.1:63410] Selector 'nav.system_info' matched an UNCONFIRMED strategy (menu=Status and Statistics > System Summary) - verify on a real device
+2026-09-28 23:00:27 INFO    [127.0.0.1:63410] system_info: found via menu Status and Statistics > System Summary
+2026-09-28 23:00:28 INFO    [127.0.0.1:63410] System Information screenshot saved: 02_System_Information.png
+2026-09-28 23:00:28 INFO    [127.0.0.1:63410] Detected device: Cisco SG350-28 (SG350 adapter)
+2026-09-28 23:00:28 INFO    [127.0.0.1:63410] Device: model=SG350-28 firmware=2.5.9.54 hostname=switch-mock-01 serial=DNI2233445X
+2026-09-28 23:00:28 INFO    [127.0.0.1:63410] Starting Running Configuration backup
+2026-09-28 23:00:28 WARNING [127.0.0.1:63410] Selector 'backup.sg350.ready' matched an UNCONFIRMED strategy (text=/operation type/i) - verify on a real device
+2026-09-28 23:00:28 WARNING [127.0.0.1:63410] Selector 'nav.backup_sg350' matched an UNCONFIRMED strategy (menu=Administration > File Management > File Operations) - verify on a real device
+2026-09-28 23:00:28 INFO    [127.0.0.1:63410] backup_sg350: found via menu Administration > File Management > File Operations
+2026-09-28 23:00:28 WARNING [127.0.0.1:63410] Selector 'backup.sg350.operation_backup' matched an UNCONFIRMED strategy (label=/^\s*backup file\s*$/i) - verify on a real device
+2026-09-28 23:00:28 INFO    [127.0.0.1:63410] Selected Operation Type = Backup File
+2026-09-28 23:00:28 WARNING [127.0.0.1:63410] Selector 'backup.sg350.operation_update' matched an UNCONFIRMED strategy (label=/^\s*update file\s*$/i) - verify on a real device
+2026-09-28 23:00:28 WARNING [127.0.0.1:63410] Selector 'backup.sg350.source_running' matched an UNCONFIRMED strategy (label=/^\s*running configuration\s*$/i) - verify on a real device
+2026-09-28 23:00:28 INFO    [127.0.0.1:63410] Selected Source File Type = Running Configuration
+2026-09-28 23:00:28 WARNING [127.0.0.1:63410] Selector 'backup.sg350.method_http' matched an UNCONFIRMED strategy (label=/^\s*http\s*\/\s*https\s*$/i) - verify on a real device
+2026-09-28 23:00:28 INFO    [127.0.0.1:63410] Selected Copy Method = HTTP/HTTPS
+2026-09-28 23:00:28 WARNING [127.0.0.1:63410] Selector 'backup.sg350.apply' matched an UNCONFIRMED strategy (role=button[name=/^\s*apply\s*$/i]) - verify on a real device
+2026-09-28 23:00:29 INFO    [127.0.0.1:63410] AUDIT POST https://127.0.0.1:63410/file_operations.cgi
+2026-09-28 23:00:29 INFO    [127.0.0.1:63410] Download saved: 03_Running-Config.cfg (device name: running-config.txt, 299 bytes)
+2026-09-28 23:00:29 INFO    [127.0.0.1:63410] Configuration saved: 03_Running-Config.cfg
+2026-09-28 23:00:29 INFO    [127.0.0.1:63410] Starting Startup Configuration backup
+2026-09-28 23:00:29 INFO    [127.0.0.1:63410] backup_sg350: found via menu Administration > File Management > File Operations
+2026-09-28 23:00:29 INFO    [127.0.0.1:63410] Selected Operation Type = Backup File
+2026-09-28 23:00:30 WARNING [127.0.0.1:63410] Selector 'backup.sg350.source_startup' matched an UNCONFIRMED strategy (label=/^\s*startup configuration\s*$/i) - verify on a real device
+2026-09-28 23:00:30 INFO    [127.0.0.1:63410] Selected Source File Type = Startup Configuration
+2026-09-28 23:00:30 INFO    [127.0.0.1:63410] Selected Copy Method = HTTP/HTTPS
+2026-09-28 23:00:30 INFO    [127.0.0.1:63410] AUDIT POST https://127.0.0.1:63410/file_operations.cgi
+2026-09-28 23:00:30 INFO    [127.0.0.1:63410] Download saved: 04_Startup-Config.cfg (device name: startup-config.txt, 299 bytes)
+2026-09-28 23:00:30 INFO    [127.0.0.1:63410] Configuration saved: 04_Startup-Config.cfg
+2026-09-28 23:00:30 WARNING [127.0.0.1:63410] Selector 'nav.logout' matched an UNCONFIRMED strategy (role=link[name=/^\s*log\s?out\s*$/i]) - verify on a real device
+2026-09-28 23:00:30 INFO    [127.0.0.1:63410] Dialog accepted: Do you want to log out?
+2026-09-28 23:00:30 INFO    [127.0.0.1:63410] Logged out
+2026-09-28 23:00:30 INFO    [127.0.0.1:63410] Device finished: SUCCESS in 6s
+2026-09-28 23:00:30 INFO    [127.0.0.1:63411] ==== Device 2/4: 127.0.0.1:63411 ====
+2026-09-28 23:00:30 INFO    [127.0.0.1:63411] Port 63411 is reachable
+2026-09-28 23:00:30 INFO    [127.0.0.1:63411] Navigating to https://127.0.0.1:63411/
+2026-09-28 23:00:30 INFO    [127.0.0.1:63411] Page loaded (certificate checks are relaxed for this automation session only)
+2026-09-28 23:00:30 INFO    [127.0.0.1:63411] Detected device type: Cisco SG300/SG350 (score 1.00)
+2026-09-28 23:00:30 INFO    [127.0.0.1:63411] Login page detected
+2026-09-28 23:00:30 WARNING [127.0.0.1:63411] Selector 'login.username' matched an UNCONFIRMED strategy (css=input[name='userName']) - verify on a real device
+2026-09-28 23:00:31 WARNING [127.0.0.1:63411] Selector 'login.submit' matched an UNCONFIRMED strategy (role=button[name=/^\s*log\s?in\s*$/i]) - verify on a real device
+2026-09-28 23:00:31 INFO    [127.0.0.1:63411] AUDIT POST https://127.0.0.1:63411/login.cgi
+2026-09-28 23:00:31 INFO    [127.0.0.1:63411] Login submitted
+2026-09-28 23:00:31 WARNING [127.0.0.1:63411] Selector 'login.success' matched an UNCONFIRMED strategy (role=link[name=/^\s*log\s?out\s*$/i]) - verify on a real device
+2026-09-28 23:00:31 INFO    [127.0.0.1:63411] Login successful
+2026-09-28 23:00:31 WARNING [127.0.0.1:63411] Selector 'ready.dashboard' matched an UNCONFIRMED strategy (text=/initial setup|device status|quick access/i) - verify on a real device
+2026-09-28 23:00:31 WARNING [127.0.0.1:63411] Selector 'nav.dashboard' matched an UNCONFIRMED strategy (menu=Getting Started) - verify on a real device
+2026-09-28 23:00:31 INFO    [127.0.0.1:63411] dashboard: found via menu Getting Started
+2026-09-28 23:00:31 INFO    [127.0.0.1:63411] Dashboard screenshot saved: 01_Dashboard.png
+2026-09-28 23:00:32 WARNING [127.0.0.1:63411] Selector 'ready.system_info' matched an UNCONFIRMED strategy (text=/serial number/i) - verify on a real device
+2026-09-28 23:00:32 WARNING [127.0.0.1:63411] Selector 'nav.system_info' matched an UNCONFIRMED strategy (menu=Status and Statistics > System Summary) - verify on a real device
+2026-09-28 23:00:32 INFO    [127.0.0.1:63411] system_info: found via menu Status and Statistics > System Summary
+2026-09-28 23:00:32 INFO    [127.0.0.1:63411] System Information screenshot saved: 02_System_Information.png
+2026-09-28 23:00:32 INFO    [127.0.0.1:63411] Detected device: Cisco SG300-28 (SG300 adapter)
+2026-09-28 23:00:32 INFO    [127.0.0.1:63411] Device: model=SG300-28 firmware=1.4.11.5 hostname=switch-mock-01 serial=DNI2233445X
+2026-09-28 23:00:32 INFO    [127.0.0.1:63411] Starting Running Configuration backup
+2026-09-28 23:00:32 WARNING [127.0.0.1:63411] Selector 'backup.sg300.ready' matched an UNCONFIRMED strategy (text=/save action/i) - verify on a real device
+2026-09-28 23:00:32 WARNING [127.0.0.1:63411] Selector 'nav.backup_sg300' matched an UNCONFIRMED strategy (menu=Administration > File Management > Download/Backup Configuration/Log) - verify on a real device
+2026-09-28 23:00:32 INFO    [127.0.0.1:63411] backup_sg300: found via menu Administration > File Management > Download/Backup Configuration/Log
+2026-09-28 23:00:32 WARNING [127.0.0.1:63411] Selector 'backup.sg300.transfer_http' matched an UNCONFIRMED strategy (label=/via\s*http/i) - verify on a real device
+2026-09-28 23:00:32 INFO    [127.0.0.1:63411] Selected Transfer Method = via HTTP/HTTPS
+2026-09-28 23:00:33 WARNING [127.0.0.1:63411] Selector 'backup.sg300.action_backup' matched an UNCONFIRMED strategy (label=/^\s*backup\s*$/i) - verify on a real device
+2026-09-28 23:00:33 INFO    [127.0.0.1:63411] Selected Save Action = Backup
+2026-09-28 23:00:33 WARNING [127.0.0.1:63411] Selector 'backup.sg300.action_download' matched an UNCONFIRMED strategy (label=/^\s*download\s*$/i) - verify on a real device
+2026-09-28 23:00:33 WARNING [127.0.0.1:63411] Selector 'backup.sg300.source_running' matched an UNCONFIRMED strategy (label=/^\s*running configuration\s*$/i) - verify on a real device
+2026-09-28 23:00:33 INFO    [127.0.0.1:63411] Selected Source File Type = Running Configuration
+2026-09-28 23:00:33 WARNING [127.0.0.1:63411] Selector 'backup.sg300.apply' matched an UNCONFIRMED strategy (role=button[name=/^\s*apply\s*$/i]) - verify on a real device
+2026-09-28 23:00:33 INFO    [127.0.0.1:63411] AUDIT POST https://127.0.0.1:63411/backup_config.cgi
+2026-09-28 23:00:33 INFO    [127.0.0.1:63411] Download saved: 03_Running-Config.cfg (device name: running-config.txt, 299 bytes)
+2026-09-28 23:00:33 INFO    [127.0.0.1:63411] Configuration saved: 03_Running-Config.cfg
+2026-09-28 23:00:33 INFO    [127.0.0.1:63411] Starting Startup Configuration backup
+2026-09-28 23:00:34 INFO    [127.0.0.1:63411] backup_sg300: found via menu Administration > File Management > Download/Backup Configuration/Log
+2026-09-28 23:00:34 INFO    [127.0.0.1:63411] Selected Transfer Method = via HTTP/HTTPS
+2026-09-28 23:00:34 INFO    [127.0.0.1:63411] Selected Save Action = Backup
+2026-09-28 23:00:34 WARNING [127.0.0.1:63411] Selector 'backup.sg300.source_startup' matched an UNCONFIRMED strategy (label=/^\s*startup configuration\s*$/i) - verify on a real device
+2026-09-28 23:00:34 INFO    [127.0.0.1:63411] Selected Source File Type = Startup Configuration
+2026-09-28 23:00:34 INFO    [127.0.0.1:63411] AUDIT POST https://127.0.0.1:63411/backup_config.cgi
+2026-09-28 23:00:34 INFO    [127.0.0.1:63411] Download saved: 04_Startup-Config.cfg (device name: startup-config.txt, 299 bytes)
+2026-09-28 23:00:34 INFO    [127.0.0.1:63411] Configuration saved: 04_Startup-Config.cfg
+2026-09-28 23:00:34 WARNING [127.0.0.1:63411] Selector 'nav.logout' matched an UNCONFIRMED strategy (role=link[name=/^\s*log\s?out\s*$/i]) - verify on a real device
+2026-09-28 23:00:34 INFO    [127.0.0.1:63411] Dialog accepted: Do you want to log out?
+2026-09-28 23:00:35 INFO    [127.0.0.1:63411] Logged out
+2026-09-28 23:00:35 INFO    [127.0.0.1:63411] Device finished: SUCCESS in 4s
+2026-09-28 23:00:35 INFO    [localhost:63410] ==== Device 3/4: localhost:63410 ====
+2026-09-28 23:00:37 INFO    [localhost:63410] Port 63410 is reachable
+2026-09-28 23:00:37 INFO    [localhost:63410] Navigating to https://localhost:63410/
+2026-09-28 23:00:37 INFO    [localhost:63410] Page loaded (certificate checks are relaxed for this automation session only)
+2026-09-28 23:00:37 INFO    [localhost:63410] Login page detected
+2026-09-28 23:00:37 WARNING [localhost:63410] Selector 'login.username' matched an UNCONFIRMED strategy (css=input[name='userName']) - verify on a real device
+2026-09-28 23:00:37 WARNING [localhost:63410] Selector 'login.submit' matched an UNCONFIRMED strategy (role=button[name=/^\s*log\s?in\s*$/i]) - verify on a real device
+2026-09-28 23:00:37 INFO    [localhost:63410] AUDIT POST https://localhost:63410/login.cgi
+2026-09-28 23:00:37 INFO    [localhost:63410] Login submitted
+2026-09-28 23:00:37 WARNING [localhost:63410] Selector 'login.failure' matched an UNCONFIRMED strategy (text=/(invalid|incorrect|wrong).{0,40}(user|password)|authentication (failed|error)|login failed|access denied/i) - verify on a real device
+2026-09-28 23:00:37 ERROR   [localhost:63410] Login failed: LOGIN_FAILED: device reported: Authentication failed: invalid user name or password.
+2026-09-28 23:00:37 INFO    [localhost:63410] Device finished: FAILED in 3s
+2026-09-28 23:00:37 INFO    [127.0.0.1:63412] ==== Device 4/4: 127.0.0.1:63412 ====
+2026-09-28 23:00:39 ERROR   [127.0.0.1:63412] Login failed: DEVICE_OFFLINE: 127.0.0.1:63412 refused the connection (port closed)
+2026-09-28 23:00:39 INFO    [127.0.0.1:63412] Device finished: FAILED in 2s
+2026-09-28 23:00:40 INFO    Report written: Report.html
+2026-09-28 23:00:40 INFO    Report written: Report.xlsx
+2026-09-28 23:00:40 INFO    Maintenance finished: total 4, success 2, failed 2, skipped 0
+2026-09-28 23:00:40 INFO    Output: examples\sample_output\Maintenance_2026-09-28_23-00
