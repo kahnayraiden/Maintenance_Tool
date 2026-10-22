@@ -1,4 +1,4 @@
-"""English strings. Every key here must also exist in vi.py (checked by tests/unit/test_i18n.py)."""
+﻿"""English strings. Every key here must also exist in vi.py (checked by tests/unit/test_i18n.py)."""
 
 STRINGS: dict[str, str] = {
     # ---- application -------------------------------------------------------------------------
@@ -104,6 +104,10 @@ STRINGS: dict[str, str] = {
     "task.backup_running": "Running",
     "task.backup_startup": "Startup",
     "task.backup_both": "Both",
+    "task.delay": "Delay before screenshot:",
+    "task.delay_unit": "s",
+    "task.delay_tip": "Extra wait after a page has loaded, before taking the screenshot. Increase it if screenshots "
+    "show empty or half-drawn widgets. Some pages (e.g. the Cisco dashboard) add their own extra delay.",
     # ---- output / browser ----------------------------------------------------------------------
     "group.output": "Output && browser",
     "output.folder": "Output folder",
@@ -206,7 +210,6 @@ STRINGS: dict[str, str] = {
     "settings.manual_login": "Manual login (MFA)",
     "settings.retries": "Retries for transient errors",
     "settings.viewport": "Browser window size (px)",
-    "settings.settle": "Extra wait before screenshot (ms)",
     "settings.slow_mo": "Test mode slow motion (ms)",
     "settings.browser_path": "Custom browser executable",
     "settings.remember_usernames": "Remember usernames (passwords are never saved)",

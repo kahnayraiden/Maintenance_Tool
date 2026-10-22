@@ -80,7 +80,11 @@ Tool sao lưu **Running Configuration** (mặc định), **Startup Configuration
 | **Chạy thử 1 thiết bị** | thiết bị đang chọn; luôn hiện trình duyệt, chạy chậm, lưu HTML/ảnh sau mỗi bước vào `debug\` |
 | **Discovery…** | thu thập cấu trúc giao diện của một thiết bị vào file ZIP để viết/sửa selector (không bấm nút hành động nào) |
 
-Cài đặt (*Công cụ → Cài đặt*): ngôn ngữ Việt/Anh, thời gian chờ, số lần thử lại, kích thước cửa sổ trình duyệt.
+**Chờ trước khi chụp** (mục *Tác vụ*): thời gian chờ thêm sau khi trang đã tải, trước khi chụp màn hình. Tăng lên
+nếu ảnh bị trống hoặc widget chưa vẽ xong. Riêng Dashboard của Cisco tự cộng thêm 3 giây (`settle.dashboard`
+trong `selectors.yaml`).
+
+Cài đặt (*Công cụ → Cài đặt*): ngôn ngữ Việt/Anh, thời gian chờ tải trang, số lần thử lại, kích thước cửa sổ trình duyệt.
 
 ## 6. An toàn: tool chỉ đọc và tải về
 

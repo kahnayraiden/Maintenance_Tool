@@ -47,6 +47,7 @@ def headless(settings):
 
 def test_full_batch_against_mock_switches(fast_settings, sg350, sg300):
     settings = headless(fast_settings)
+    settings.debug = True  # DEBUG lines in run.log ("found by …")
     offline = free_port()
     devices = [
         Device("127.0.0.1", sg350.port, driver_id="cisco_sb", name="SG350 mock"),
@@ -99,6 +100,12 @@ def test_full_batch_against_mock_switches(fast_settings, sg350, sg300):
     assert (run_dir / "Report.html").is_file() and (run_dir / "Report.xlsx").is_file()
     log_text = (run_dir / "run.log").read_text(encoding="utf-8")
     assert TEST_PASSWORD not in log_text and "AUDIT POST" in log_text
+    # The dashboard is only "ready" once the widget iframes have content, never from the previous page.
+    ready_lines = [line for line in log_text.splitlines() if "ready.dashboard found by" in line]
+    assert any("(frame iframe_" in line for line in ready_lines), ready_lines
+    assert "Waiting 3200 ms" in log_text  # GUI delay (200 ms here) + settle.dashboard (3000 ms)
+    # The real SG350 Apply control is an <a id="defaultButton"> inside a table.
+    assert "Click 'Apply" in log_text
 
 
 def test_test_mode_writes_debug_dumps(fast_settings, sg350):

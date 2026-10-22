@@ -11,6 +11,8 @@ Selector keys understood by :class:`WebDriverBase`::
     login.success / login.failure / login.mfa / login.password_change
     nav.<page_id>        how to open an evidence page (menu path, url, css, …)
     ready.<page_id>      element that proves the page content is loaded
+                         (a nav strategy may name another page with `ready: <page_id>`)
+    settle.<page_id>     extra delay in ms before the screenshot (added to the user's delay)
     nav.logout           logout control
     popups.dismiss       buttons to close banners/popups after login (Later, Close, …)
     identity_fields.<field>  labels read from the system information page (model, firmware, serial…)
@@ -267,8 +269,44 @@ class WebDriverBase(DeviceDriver):
         match.locator.click()
         return match
 
-    def settle(self, ms: int | None = None) -> None:
-        self.page.wait_for_timeout(self.ctx.settings.settle_ms if ms is None else ms)
+    def settle(self, ms: int | None = None, page_id: str = "") -> None:
+        """Wait for the page to finish drawing before a screenshot.
+
+        Default: let network activity calm down (best effort, max 5 s), then wait the user's delay
+        (Settings → delay before screenshot) plus the driver's ``settle.<page_id>`` extra (YAML, ms)."""
+        if ms is None:
+            ms = self.ctx.settings.settle_ms + int(self.sel.raw(f"settle.{page_id}", 0) or 0) if page_id else self.ctx.settings.settle_ms
+            try:
+                self.page.wait_for_load_state("networkidle", timeout=5000)
+            except PlaywrightError:
+                pass  # pages that poll the device never become idle; the fixed delay still applies
+        if ms > 0:
+            self.log.debug("Waiting %d ms for the page to finish drawing", ms)
+            self.page.wait_for_timeout(ms)
+
+    def _frames_signature(self) -> tuple[tuple[str, str], ...]:
+        try:
+            return tuple((f.name, f.url) for f in self.page.frames)
+        except PlaywrightError:
+            return ()
+
+    def _wait_frames_changed(self, before: tuple[tuple[str, str], ...], timeout_s: float) -> None:
+        """After a navigation click, wait until a frame actually loads something new, so that the
+        ready check cannot be satisfied by the page that was displayed before the click."""
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            if self._frames_signature() != before:
+                try:
+                    self.page.wait_for_load_state("domcontentloaded", timeout=5000)
+                except PlaywrightError:
+                    pass
+                return
+            self.check()
+            self.page.wait_for_timeout(200)
+
+    def _wait_ready(self, ready_key: str | None) -> None:
+        if ready_key and self.sel.has(ready_key):
+            self.find(ready_key)
 
     # ---- navigation ----------------------------------------------------------------------------
     @staticmethod
@@ -329,6 +367,7 @@ class WebDriverBase(DeviceDriver):
         errors = []
         for s in strategies:
             self.check()
+            before = self._frames_signature()
             try:
                 if s.by == "menu":
                     description = self._navigate_menu(s, per_strategy)
@@ -341,8 +380,8 @@ class WebDriverBase(DeviceDriver):
                     safety.check_navigation(locate.element_label(match.locator), nav_key)
                     match.locator.click()
                     description = match.describe()
-                if ready_key and self.sel.has(ready_key):
-                    self.find(ready_key)
+                self._wait_frames_changed(before, min(per_strategy, 3.0))
+                self._wait_ready(f"ready.{s.ready}" if s.ready else ready_key)
             except UnsafeActionBlocked:
                 raise
             except (ElementNotFound, PlaywrightError) as exc:
@@ -441,7 +480,7 @@ class WebDriverBase(DeviceDriver):
     def open_evidence(self, target: EvidenceTarget) -> str:
         description = self.navigate(f"nav.{target.page_id}", f"ready.{target.page_id}")
         self.current_page = target.page_id
-        self.settle()
+        self.settle(page_id=target.page_id)
         return description
 
     # ---- identity ------------------------------------------------------------------------------

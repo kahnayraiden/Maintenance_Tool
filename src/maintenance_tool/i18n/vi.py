@@ -1,4 +1,4 @@
-"""Chuỗi tiếng Việt. Mọi key phải có đủ như en.py (kiểm tra bởi tests/unit/test_i18n.py)."""
+﻿"""Chuỗi tiếng Việt. Mọi key phải có đủ như en.py (kiểm tra bởi tests/unit/test_i18n.py)."""
 
 STRINGS: dict[str, str] = {
     # ---- ứng dụng ------------------------------------------------------------------------------
@@ -104,6 +104,10 @@ STRINGS: dict[str, str] = {
     "task.backup_running": "Running",
     "task.backup_startup": "Startup",
     "task.backup_both": "Cả hai",
+    "task.delay": "Chờ trước khi chụp:",
+    "task.delay_unit": "giây",
+    "task.delay_tip": "Thời gian chờ thêm sau khi trang đã tải, trước khi chụp màn hình. Tăng lên nếu ảnh chụp bị "
+    "trống hoặc widget chưa vẽ xong. Một số trang (vd Dashboard của Cisco) tự cộng thêm thời gian chờ riêng.",
     # ---- thư mục / trình duyệt -----------------------------------------------------------------
     "group.output": "Thư mục kết quả && trình duyệt",
     "output.folder": "Thư mục lưu",
@@ -207,7 +211,6 @@ STRINGS: dict[str, str] = {
     "settings.manual_login": "Đăng nhập thủ công (MFA)",
     "settings.retries": "Số lần thử lại khi lỗi tạm thời",
     "settings.viewport": "Kích thước cửa sổ trình duyệt (px)",
-    "settings.settle": "Chờ thêm trước khi chụp (ms)",
     "settings.slow_mo": "Làm chậm ở chế độ chạy thử (ms)",
     "settings.browser_path": "Đường dẫn trình duyệt tuỳ chọn",
     "settings.remember_usernames": "Nhớ tên đăng nhập (không bao giờ lưu mật khẩu)",

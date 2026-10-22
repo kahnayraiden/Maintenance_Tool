@@ -42,7 +42,7 @@ class AppSettings:
     debug: bool = False
     viewport_width: int = 1600
     viewport_height: int = 1000
-    settle_ms: int = 1500  # extra wait after a page is ready, before the screenshot
+    settle_ms: int = 3000  # wait after a page is ready, before the screenshot (GUI: "delay before screenshot")
     retries: int = 1  # transient failures (page load, navigation, download)
     slow_mo_ms: int = 250  # used by "Test 1 device"
     remember_usernames: bool = True

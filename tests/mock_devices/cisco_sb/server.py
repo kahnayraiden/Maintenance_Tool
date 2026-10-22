@@ -158,6 +158,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.state.variant == "sg350":
             pages["/dashboard.htm"] = self.dashboard_page
             pages["/file_operations.htm"] = self.file_operations_page
+            pages["/dashboard/resource.htm"] = lambda: _page("Resource", "<p>0 20 40 60 80 100</p><p>CPU TCAM MAC Address Table Multicast Groups</p>")
+            pages["/dashboard/health.htm"] = lambda: _page("Health", "<p>Unit 1</p><p>Fan Status</p><p>Thermometer Status</p>")
+            pages["/dashboard/logs.htm"] = lambda: _page("Logs", "<p>Log Table</p><table><tr><td>Log Time</td><td>Severity</td></tr></table>")
         else:
             pages["/backup_config.htm"] = self.backup_config_page
         builder = pages.get(path)
@@ -230,38 +233,38 @@ class Handler(BaseHTTPRequestHandler):
           <a href='#'>About</a><a href='#'>Help</a></span></div>
         <div style='display:flex;height:900px'>
           <iframe name='navFrame' src='/nav.htm' style='width:260px;border:0;border-right:1px solid #ccc'></iframe>
-          <iframe name='content' src='/getting_started.htm' style='flex:1;border:0'></iframe>
+          <iframe name='mainFrame' src='/getting_started.htm' style='flex:1;border:0'></iframe>
         </div>""")
 
     def nav_page(self) -> str:
         if self.state.variant == "sg350":
-            dashboard = "<li><a href='/dashboard.htm' target='content'>Dashboard</a></li>"
-            file_mgmt = ("<li><a href='/firmware.htm' target='content'>Firmware Operations</a></li>"
-                         "<li><a href='/file_operations.htm' target='content'>File Operations</a></li>"
-                         "<li><a href='/file_directory.htm' target='content'>File Directory</a></li>")
+            dashboard = "<li><a href='/dashboard.htm' target='mainFrame'>Dashboard</a></li>"
+            file_mgmt = ("<li><a href='/firmware.htm' target='mainFrame'>Firmware Operations</a></li>"
+                         "<li><a href='/file_operations.htm' target='mainFrame'>File Operations</a></li>"
+                         "<li><a href='/file_directory.htm' target='mainFrame'>File Directory</a></li>")
         else:
             dashboard = ""
-            file_mgmt = ("<li><a href='/firmware.htm' target='content'>Upgrade/Backup Firmware/Language</a></li>"
-                         "<li><a href='/backup_config.htm' target='content'>Download/Backup Configuration/Log</a></li>"
-                         "<li><a href='/active_image.htm' target='content'>Active Image</a></li>")
+            file_mgmt = ("<li><a href='/firmware.htm' target='mainFrame'>Upgrade/Backup Firmware/Language</a></li>"
+                         "<li><a href='/backup_config.htm' target='mainFrame'>Download/Backup Configuration/Log</a></li>"
+                         "<li><a href='/active_image.htm' target='mainFrame'>Active Image</a></li>")
 
         def folder(title: str, children: str) -> str:
             return (f"<li><a href='#' onclick='return toggle(this)'>{title}</a>"
                     f"<ul style='display:none'>{children}</ul></li>")
 
         tree = (
-            "<li><a href='/getting_started.htm' target='content'>Getting Started</a></li>" + dashboard
-            + "<li><a href='#' target='content'>Configuration Wizards</a></li>"
+            "<li><a href='/getting_started.htm' target='mainFrame'>Getting Started</a></li>" + dashboard
+            + "<li><a href='#' target='mainFrame'>Configuration Wizards</a></li>"
             + folder("Status and Statistics",
-                     "<li><a href='/system_summary.htm' target='content'>System Summary</a></li>"
-                     "<li><a href='/interface.htm' target='content'>Interface</a></li>")
+                     "<li><a href='/system_summary.htm' target='mainFrame'>System Summary</a></li>"
+                     "<li><a href='/interface.htm' target='mainFrame'>Interface</a></li>")
             + folder("Administration",
-                     "<li><a href='/system_settings.htm' target='content'>System Settings</a></li>"
-                     "<li><a href='/users.htm' target='content'>User Accounts</a></li>"
+                     "<li><a href='/system_settings.htm' target='mainFrame'>System Settings</a></li>"
+                     "<li><a href='/users.htm' target='mainFrame'>User Accounts</a></li>"
                      + folder("File Management", file_mgmt)
-                     + "<li><a href='/reboot.htm' target='content'>Reboot</a></li>")
-            + folder("Port Management", "<li><a href='/ports.htm' target='content'>Port Settings</a></li>")
-            + folder("VLAN Management", "<li><a href='/vlans.htm' target='content'>VLAN Settings</a></li>")
+                     + "<li><a href='/reboot.htm' target='mainFrame'>Reboot</a></li>")
+            + folder("Port Management", "<li><a href='/ports.htm' target='mainFrame'>Port Settings</a></li>")
+            + folder("VLAN Management", "<li><a href='/vlans.htm' target='mainFrame'>VLAN Settings</a></li>")
         )
         script = ("<script>function toggle(a){var u=a.nextElementSibling;"
                   "u.style.display=(u.style.display==='none')?'block':'none';return false;}</script>")
@@ -272,10 +275,12 @@ class Handler(BaseHTTPRequestHandler):
                                         "<h3>Device Status</h3><p>System Summary</p><h3>Quick Access</h3><p>Upgrade Device Software</p>")
 
     def dashboard_page(self) -> str:
-        widgets = ("<div><h3>System Health</h3><p>Fan: OK</p></div><div><h3>Resource Utilization</h3><p>CPU 7%</p></div>"
-                   f"<div><h3>Identification</h3><table><tr><td>Host Name</td><td>{self.state.hostname}</td></tr></table></div>")
-        script = f"<script>setTimeout(function(){{document.getElementById('w').innerHTML={json.dumps(widgets)};}},400);</script>"
-        return _page("Dashboard", f"<h1>Dashboard</h1><div id='w'>Loading…</div>{script}")
+        # Like the real SG350: widget titles are in the page, widget contents load later in iframe_* frames.
+        widgets = ("<h3>Resource Utilization</h3><iframe name='iframe_1_1' src='/dashboard/resource.htm'></iframe>"
+                   "<h3>System Health</h3><iframe name='iframe_1_2' src='/dashboard/health.htm'></iframe>"
+                   "<h3>Latest Logs</h3><iframe name='iframe_2_1' src='/dashboard/logs.htm'></iframe>")
+        script = f"<script>setTimeout(function(){{document.getElementById('w').innerHTML={json.dumps(widgets)};}},800);</script>"
+        return _page("Dashboard", f"<h1>Dashboard</h1><div id='w'></div>{script}")
 
     def system_summary_page(self) -> str:
         model, pid, version, version_label = MODELS[self.state.variant]
@@ -301,7 +306,13 @@ class Handler(BaseHTTPRequestHandler):
         <fieldset><legend>Operation Type:</legend>{radios('op', [('update', 'Update File'), ('backup', 'Backup File'), ('duplicate', 'Duplicate')], 'update')}</fieldset>
         <fieldset><legend>Source File Type:</legend>{radios('src', [('running', 'Running Configuration'), ('startup', 'Startup Configuration'), ('mirror', 'Mirror Configuration'), ('log', 'Logging File')], 'running')}</fieldset>
         <fieldset><legend>Copy Method:</legend>{radios('method', [('http', 'HTTP/HTTPS'), ('usb', 'USB'), ('tftp', 'TFTP'), ('scp', 'SCP')], 'http')}</fieldset>
-        <input type='submit' value='Apply'> <input type='button' value='Cancel'>
+        <fieldset><legend>Sensitive Data Handling:</legend>{radios('sensitive', [('exclude', 'Exclude'), ('encrypt', 'Encrypt'), ('plaintext', 'Plaintext')], 'exclude')}</fieldset>
+        <table><tr>
+          <td id='apply_button'><table class='btn_hover' onclick="document.forms[0].submit(); return false;"><tbody><tr>
+            <td><a href='javascript:void(0)' id='defaultButton' title='Apply'>Apply</a></td></tr></tbody></table></td>
+          <td id='cancel_button'><table class='btn_normal'><tbody><tr>
+            <td><a href='javascript:void(0)' id='btnCancel' title='Cancel'>Cancel</a></td></tr></tbody></table></td>
+        </tr></table>
         </form>""")
 
     def backup_config_page(self) -> str:

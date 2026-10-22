@@ -54,6 +54,7 @@ class Strategy:
     frame: str = ""  # restrict to frames whose name/url contains this text
     confirmed: bool = True  # False = best guess, not yet verified on a real device
     variant: str = ""  # optional tag used by drivers (e.g. "sg300" / "sg350")
+    ready: str = ""  # nav strategies only: page id whose ready.<page_id> replaces the default ready key
 
     @classmethod
     def from_obj(cls, obj: Any) -> "Strategy":
@@ -77,6 +78,7 @@ class Strategy:
             frame=str(obj.get("frame", "")),
             confirmed=bool(obj.get("confirmed", True)),
             variant=str(obj.get("variant", "")),
+            ready=str(obj.get("ready", "")),
         )
 
     def describe(self) -> str:

@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
     QComboBox,
+    QDoubleSpinBox,
     QFileDialog,
     QGridLayout,
     QGroupBox,
@@ -98,11 +99,22 @@ class MainWindow(QMainWindow):
         for button in (self.backup_running, self.backup_startup, self.backup_both):
             backup_row.addWidget(button)
         backup_row.addStretch(1)
+        self.delay_label = QLabel()
+        self.delay_spin = QDoubleSpinBox()
+        self.delay_spin.setRange(0.0, 60.0)
+        self.delay_spin.setSingleStep(0.5)
+        self.delay_spin.setDecimals(1)
+        self.delay_spin.setValue(self.settings.settle_ms / 1000)
+        delay_row = QHBoxLayout()
+        delay_row.addWidget(self.delay_label)
+        delay_row.addWidget(self.delay_spin)
+        delay_row.addStretch(1)
         tasks_layout = QVBoxLayout(self.tasks_box)
         for widget in (self.task_login, self.task_dashboard, self.task_system, self.task_extras, self.task_info,
                        self.task_backup):
             tasks_layout.addWidget(widget)
         tasks_layout.addLayout(backup_row)
+        tasks_layout.addLayout(delay_row)
 
         self.output_box = QGroupBox()
         self.output_label = QLabel()
@@ -286,6 +298,7 @@ class MainWindow(QMainWindow):
         # Keep "" for the default so a copied portable folder follows each user's own Documents folder.
         self.settings.output_dir = "" if not output or Path(output) == paths.default_output_dir() else output
         self.settings.browser = BROWSERS[max(0, self.browser_combo.currentIndex())]
+        self.settings.settle_ms = int(round(self.delay_spin.value() * 1000))
         self.settings.headless = self.headless_check.isChecked()
         self.settings.debug = self.debug_check.isChecked()
         self.settings.credential_profiles = self.credentials.profiles_for_settings()
@@ -327,6 +340,10 @@ class MainWindow(QMainWindow):
         self.backup_running.setText(tr("task.backup_running"))
         self.backup_startup.setText(tr("task.backup_startup"))
         self.backup_both.setText(tr("task.backup_both"))
+        self.delay_label.setText(tr("task.delay"))
+        self.delay_spin.setSuffix(" " + tr("task.delay_unit"))
+        self.delay_spin.setToolTip(tr("task.delay_tip"))
+        self.delay_label.setToolTip(tr("task.delay_tip"))
         self.output_box.setTitle(tr("group.output"))
         self.output_label.setText(tr("output.folder"))
         self.output_browse.setText(tr("output.browse"))

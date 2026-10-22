@@ -51,12 +51,19 @@ class CiscoSBAdapter:
 
     def start_download(self, option: BackupOption, dest_dir: Path) -> Path:
         apply = self.d.find(self.key("apply"))
-        path, _ = self.d.download(
-            lambda: self.d.click(apply, allow=APPLY_ONLY, purpose=f"start {option.title} backup"),
-            dest_dir,
-            option.filename,
-            option.default_ext,
-        )
+        session = self.d.ctx.session
+        # The form was just verified to be in backup mode, so a confirmation dialog raised by this
+        # click belongs to the backup itself and may be accepted (it is logged). Only for this click.
+        session.accept_dialogs = True
+        try:
+            path, _ = self.d.download(
+                lambda: self.d.click(apply, allow=APPLY_ONLY, purpose=f"start {option.title} backup"),
+                dest_dir,
+                option.filename,
+                option.default_ext,
+            )
+        finally:
+            session.accept_dialogs = False
         self.d.validate_backup(option, path)
         return path
 

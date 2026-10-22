@@ -84,7 +84,6 @@ class SettingsDialog(QDialog):
         size_row.addWidget(self.width_px)
         size_row.addWidget(QLabel("×"))
         size_row.addWidget(self.height_px)
-        self.settle = _integer(self.settings.settle_ms, 0, 10000, 100)
         self.slow_mo = _integer(self.settings.slow_mo_ms, 0, 2000, 50)
         self.browser_path = QLineEdit(self.settings.browser_path)
         browse = QPushButton(tr("output.browse"))
@@ -97,7 +96,6 @@ class SettingsDialog(QDialog):
         browser = QGroupBox(tr("settings.browser"))
         browser_form = QFormLayout(browser)
         browser_form.addRow(tr("settings.viewport"), size_row)
-        browser_form.addRow(tr("settings.settle"), self.settle)
         browser_form.addRow(tr("settings.slow_mo"), self.slow_mo)
         browser_form.addRow(tr("settings.browser_path"), path_row)
         info = QLabel("\n".join([
@@ -134,7 +132,6 @@ class SettingsDialog(QDialog):
         s.retries = self.retries.value()
         s.viewport_width = self.width_px.value()
         s.viewport_height = self.height_px.value()
-        s.settle_ms = self.settle.value()
         s.slow_mo_ms = self.slow_mo.value()
         s.browser_path = self.browser_path.text().strip()
         return s
