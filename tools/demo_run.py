@@ -28,6 +28,8 @@ def main() -> int:
     parser.add_argument("--output", required=True)
     parser.add_argument("--lang", default="vi", choices=["vi", "en"])
     parser.add_argument("--visible", action="store_true", help="show the browser window")
+    parser.add_argument("--screen", action="store_true",
+                        help="full-screen screenshots incl. taskbar (takes over the desktop while running)")
     args = parser.parse_args()
     setup_logging()
     password = secrets.token_urlsafe(12)  # throw-away test password for the local mocks
@@ -41,7 +43,8 @@ def main() -> int:
             Device("localhost", sg350.port, "cisco_sb", "Wrong-Password", "Branch", credential="Wrong"),
             Device("127.0.0.1", closed_port, "cisco_sb", "Offline-SW", "Branch"),
         ]
-        settings = AppSettings(language=args.lang, headless=not args.visible, settle_ms=300)
+        settings = AppSettings(language=args.lang, headless=not args.visible, settle_ms=300,
+                               screenshot_mode="screen" if args.screen else "page")
         request = RunRequest(
             devices=devices,
             credentials={"Default": Credentials("Default", "admin", password),

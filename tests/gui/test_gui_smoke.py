@@ -39,7 +39,7 @@ def window(app, tmp_path, monkeypatch):
     monkeypatch.setattr(mw, "save_settings", lambda settings: None)
     registry = fake_registry()
     registry.register(CiscoSBDriver)
-    settings = AppSettings(language="vi", output_dir=str(tmp_path / "out"))
+    settings = AppSettings(language="vi", output_dir=str(tmp_path / "out"), screenshot_mode="page")
     i18n.set_language("vi")
     win = mw.MainWindow(settings, registry)
     win.devices.add_devices([

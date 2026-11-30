@@ -80,6 +80,13 @@ Tool sao lưu **Running Configuration** (mặc định), **Startup Configuration
 | **Chạy thử 1 thiết bị** | thiết bị đang chọn; luôn hiện trình duyệt, chạy chậm, lưu HTML/ảnh sau mỗi bước vào `debug\` |
 | **Discovery…** | thu thập cấu trúc giao diện của một thiết bị vào file ZIP để viết/sửa selector (không bấm nút hành động nào) |
 
+**Kiểu ảnh chụp** (mục *Thư mục kết quả & trình duyệt*):
+- **Toàn màn hình (có taskbar và giờ)** — mặc định. Trình duyệt được phóng to và đưa lên trước, tool chụp cả màn
+  hình chứa nó, nên ảnh có taskbar Windows với đồng hồ để chứng minh thời điểm chụp. Trong lúc chạy, tool tự thu nhỏ;
+  **không dùng chuột/bàn phím, không khoá máy** (máy đang khoá hoặc bật screensaver sẽ cho ảnh đen và tool báo lỗi).
+  Taskbar phải đang hiện (không bật *Automatically hide the taskbar*). Không dùng được với *Ẩn cửa sổ trình duyệt*.
+- **Chỉ nội dung trang web** — chụp riêng phần trang, có thể ẩn trình duyệt và dùng máy bình thường trong lúc chạy.
+
 **Chờ trước khi chụp** (mục *Tác vụ*): thời gian chờ thêm sau khi trang đã tải, trước khi chụp màn hình. Tăng lên
 nếu ảnh bị trống hoặc widget chưa vẽ xong. Riêng Dashboard của Cisco tự cộng thêm 3 giây (`settle.dashboard`
 trong `selectors.yaml`).

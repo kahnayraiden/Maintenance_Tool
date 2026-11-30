@@ -118,6 +118,15 @@ STRINGS: dict[str, str] = {
     "browser.chrome": "Google Chrome",
     "browser.custom": "Đường dẫn tuỳ chọn (Cài đặt)",
     "output.headless": "Ẩn cửa sổ trình duyệt",
+    "output.screenshot": "Kiểu ảnh chụp",
+    "shot.screen": "Toàn màn hình (có taskbar và giờ)",
+    "shot.page": "Chỉ nội dung trang web",
+    "shot.tip": "Toàn màn hình: trình duyệt được phóng to và tool chụp cả màn hình, nên ảnh có taskbar Windows và "
+    "đồng hồ để chứng minh thời điểm chụp. Không dùng máy trong lúc tool đang chạy.\n"
+    "Chỉ nội dung trang web: chỉ chụp phần trang; có thể ẩn trình duyệt.",
+    "shot.headless_disabled": "Không dùng được khi chụp toàn màn hình (trình duyệt phải hiện trên màn hình).",
+    "shot.running_note": "Chụp toàn màn hình: tool tự thu nhỏ và đưa trình duyệt lên trước. Không dùng chuột/bàn phím "
+    "và không khoá máy cho tới khi chạy xong.",
     "output.debug": "Chế độ debug (lưu dữ liệu trang khi lỗi)",
     # ---- nút -----------------------------------------------------------------------------------
     "btn.start": "BẮT ĐẦU BẢO TRÌ",

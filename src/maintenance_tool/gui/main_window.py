@@ -49,6 +49,7 @@ from maintenance_tool.i18n import tr
 
 LAST_DEVICES_FILE = "devices_last.csv"
 BROWSERS = ("auto", "msedge", "chrome", "custom")
+SHOT_MODES = ("screen", "page")
 
 
 class MainWindow(QMainWindow):
@@ -61,6 +62,7 @@ class MainWindow(QMainWindow):
         self.total = 0
         self.done = 0
         self.run_indexes: list[int] = []
+        self.minimized_for_run = False
         self.last_run_dir: Path | None = None
         self.signals = RunnerSignals()
         self.log_handler = QtLogHandler(self.signals)
@@ -122,6 +124,8 @@ class MainWindow(QMainWindow):
         self.output_browse = QPushButton()
         self.browser_label = QLabel()
         self.browser_combo = QComboBox()
+        self.shot_label = QLabel()
+        self.shot_combo = QComboBox()
         self.headless_check = QCheckBox()
         self.debug_check = QCheckBox()
         output_grid = QGridLayout(self.output_box)
@@ -130,8 +134,10 @@ class MainWindow(QMainWindow):
         output_grid.addWidget(self.output_browse, 0, 2)
         output_grid.addWidget(self.browser_label, 1, 0)
         output_grid.addWidget(self.browser_combo, 1, 1, 1, 2)
-        output_grid.addWidget(self.headless_check, 2, 0, 1, 3)
-        output_grid.addWidget(self.debug_check, 3, 0, 1, 3)
+        output_grid.addWidget(self.shot_label, 2, 0)
+        output_grid.addWidget(self.shot_combo, 2, 1, 1, 2)
+        output_grid.addWidget(self.headless_check, 3, 0, 1, 3)
+        output_grid.addWidget(self.debug_check, 4, 0, 1, 3)
 
         self.start_button = QPushButton()
         self.start_button.setObjectName("startButton")
@@ -251,6 +257,7 @@ class MainWindow(QMainWindow):
         self.output_browse.clicked.connect(self._browse_output)
         self.log_clear.clicked.connect(self.log_view.clear)
         self.task_backup.toggled.connect(self._update_backup_radios)
+        self.shot_combo.currentIndexChanged.connect(self._update_headless)
         self.credentials.profiles_changed.connect(self.devices.set_profiles)
         self.devices.test_requested.connect(lambda row: self.start_run(test=True, row=row))
         self.devices.status_message.connect(lambda text: self.statusBar().showMessage(text, 8000))
@@ -299,6 +306,7 @@ class MainWindow(QMainWindow):
         self.settings.output_dir = "" if not output or Path(output) == paths.default_output_dir() else output
         self.settings.browser = BROWSERS[max(0, self.browser_combo.currentIndex())]
         self.settings.settle_ms = int(round(self.delay_spin.value() * 1000))
+        self.settings.screenshot_mode = SHOT_MODES[max(0, self.shot_combo.currentIndex())]
         self.settings.headless = self.headless_check.isChecked()
         self.settings.debug = self.debug_check.isChecked()
         self.settings.credential_profiles = self.credentials.profiles_for_settings()
@@ -354,7 +362,17 @@ class MainWindow(QMainWindow):
         self.browser_combo.clear()
         self.browser_combo.addItems([tr(f"browser.{b}") for b in BROWSERS])
         self.browser_combo.setCurrentIndex(current)
+        self.shot_label.setText(tr("output.screenshot"))
+        shot = self.shot_combo.currentIndex() if self.shot_combo.count() else (
+            SHOT_MODES.index(self.settings.screenshot_mode) if self.settings.screenshot_mode in SHOT_MODES else 0)
+        self.shot_combo.blockSignals(True)
+        self.shot_combo.clear()
+        self.shot_combo.addItems([tr(f"shot.{m}") for m in SHOT_MODES])
+        self.shot_combo.setCurrentIndex(shot)
+        self.shot_combo.blockSignals(False)
+        self.shot_combo.setToolTip(tr("shot.tip"))
         self.headless_check.setText(tr("output.headless"))
+        self._update_headless()
         self.debug_check.setText(tr("output.debug"))
         self.start_button.setText(tr("btn.start"))
         self._set_stop_text()
@@ -378,6 +396,15 @@ class MainWindow(QMainWindow):
         if self.backup_both.isChecked():
             return ["running", "startup"]
         return ["running"]
+
+    def _screen_mode(self) -> bool:
+        return SHOT_MODES[max(0, self.shot_combo.currentIndex())] == "screen"
+
+    def _update_headless(self) -> None:
+        """A hidden browser cannot appear on a full-screen capture."""
+        screen_mode = self._screen_mode()
+        self.headless_check.setEnabled(not screen_mode and self.worker is None)
+        self.headless_check.setToolTip(tr("shot.headless_disabled") if screen_mode else "")
 
     def _update_backup_radios(self) -> None:
         for button in (self.backup_running, self.backup_startup, self.backup_both):
@@ -423,8 +450,11 @@ class MainWindow(QMainWindow):
         request = RunRequest(devices=devices, credentials=self.credentials.credentials(), tasks=self._tasks(),
                              settings=self.settings, output_root=output_root, mode="test" if test else "batch")
         self.log_handler.setLevel(logging.DEBUG if (test or self.settings.debug) else logging.INFO)
-        if test and self.settings.headless:
+        if test and self.settings.headless and not self._screen_mode():
             self._append_log("INFO", tr("msg.headless_test"))
+        if self._screen_mode():
+            self.settings.headless = False
+            self._append_log("WARNING", tr("shot.running_note"))
         self.devices.reset_statuses(indexes)
         self.stop_token = StopToken()
         self.worker = RunWorker(request, self.stop_token, self.signals, self.registry)
@@ -435,6 +465,9 @@ class MainWindow(QMainWindow):
         self.progress_bar.setFormat("%v / %m")
         self.progress_title.setText(tr("progress.starting"))
         self._set_running(True)
+        self.minimized_for_run = self._screen_mode()
+        if self.minimized_for_run:
+            self.showMinimized()  # keep the tool out of the screenshots
         self.worker.start()
 
     def stop_run(self) -> None:
@@ -457,6 +490,7 @@ class MainWindow(QMainWindow):
         self.credentials.set_running(running)
         self.devices.set_running(running)
         self._update_backup_radios()
+        self._update_headless()
         self._set_stop_text()
 
     # ==== runner signals ========================================================================
@@ -500,6 +534,11 @@ class MainWindow(QMainWindow):
         box.show()
 
     def _on_run_finished(self, summary: RunSummary) -> None:
+        if self.minimized_for_run:
+            self.minimized_for_run = False
+            self.showNormal()
+            self.raise_()
+            self.activateWindow()
         self.progress_title.setText(tr("progress.finished"))
         self.step_label.setText("")
         self.current_label.setText("")

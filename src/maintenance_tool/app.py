@@ -35,7 +35,10 @@ def build_parser() -> argparse.ArgumentParser:
                         help="[cli] environment variable that holds the password (never pass it on the command line)")
     parser.add_argument("--output", help="[cli] output folder (default: Documents\\Maintenance)")
     parser.add_argument("--browser", choices=["auto", "msedge", "chrome"], help="[cli] browser to use")
-    parser.add_argument("--headless", action="store_true", help="[cli] hide the browser window")
+    parser.add_argument("--headless", action="store_true",
+                        help="[cli] hide the browser window (implies --screenshot page)")
+    parser.add_argument("--screenshot", choices=["screen", "page"],
+                        help="[cli] screen = whole screen incl. taskbar and clock, page = web page only")
     parser.add_argument("--sources", default="running", help="[cli] backup sources: running,startup")
     parser.add_argument("--no-backup", action="store_true", help="[cli] skip the configuration backup")
     parser.add_argument("--debug", action="store_true", help="verbose log and page dumps on errors")
@@ -55,8 +58,11 @@ def run_cli(args: argparse.Namespace) -> int:
     if args.lang:
         settings.language = args.lang
     settings.debug = settings.debug or args.debug
+    if args.screenshot:
+        settings.screenshot_mode = args.screenshot
     if args.headless:
         settings.headless = True
+        settings.screenshot_mode = "page"  # a hidden browser cannot appear on a screen capture
     if args.browser:
         settings.browser = args.browser
     setup_logging(debug=settings.debug)

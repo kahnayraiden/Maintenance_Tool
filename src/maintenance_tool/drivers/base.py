@@ -34,7 +34,7 @@ from playwright.sync_api import BrowserContext, Page
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
-from maintenance_tool.core import locate, paths, safety
+from maintenance_tool.core import locate, paths, safety, screen
 from maintenance_tool.core.browser import BrowserSession, first_line
 from maintenance_tool.core.errors import (
     BackupInvalid,
@@ -197,7 +197,10 @@ class DeviceDriver:
         raise NotImplementedError
 
     def capture(self, target: EvidenceTarget, path: Path) -> None:
-        self.page.screenshot(path=str(path), full_page=target.full_page)
+        if self.ctx.settings.screenshot_mode == screen.SCREEN:
+            self.ctx.session.capture_screen(path)  # browser + Windows taskbar with the clock
+        else:
+            self.page.screenshot(path=str(path), full_page=target.full_page)
 
     def identify(self) -> DeviceIdentity:
         return DeviceIdentity(vendor=self.vendor)

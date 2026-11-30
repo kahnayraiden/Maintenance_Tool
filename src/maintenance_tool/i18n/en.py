@@ -118,6 +118,15 @@ STRINGS: dict[str, str] = {
     "browser.chrome": "Google Chrome",
     "browser.custom": "Custom path (Settings)",
     "output.headless": "Hide browser window",
+    "output.screenshot": "Screenshots",
+    "shot.screen": "Whole screen (with taskbar and clock)",
+    "shot.page": "Web page only",
+    "shot.tip": "Whole screen: the browser is maximized and the whole monitor is captured, so the Windows taskbar "
+    "and its clock prove when the screenshot was taken. Do not use the PC while it runs.\n"
+    "Web page only: just the page content; the browser may be hidden.",
+    "shot.headless_disabled": "Not available with whole-screen screenshots (the browser must be visible).",
+    "shot.running_note": "Whole-screen screenshots: the tool minimizes itself and the browser comes to the front. "
+    "Do not use the mouse or keyboard and do not lock the PC until the run has finished.",
     "output.debug": "Debug mode (save page dumps on errors)",
     # ---- buttons -------------------------------------------------------------------------------
     "btn.start": "START MAINTENANCE",

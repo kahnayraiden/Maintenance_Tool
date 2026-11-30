@@ -39,6 +39,7 @@ class AppSettings:
     browser: str = "auto"  # auto | msedge | chrome | custom
     browser_path: str = ""  # executable used when browser == "custom"
     headless: bool = False
+    screenshot_mode: str = "screen"  # "screen" = whole monitor incl. taskbar/clock, "page" = web page only
     debug: bool = False
     viewport_width: int = 1600
     viewport_height: int = 1000
@@ -75,6 +76,8 @@ class AppSettings:
         settings = cls(**kwargs)
         if settings.language not in ("vi", "en"):
             settings.language = "vi"
+        if settings.screenshot_mode not in ("screen", "page"):
+            settings.screenshot_mode = "screen"
         return settings
 
 
